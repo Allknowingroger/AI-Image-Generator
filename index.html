@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Generator</title>
+    <link rel="stylesheet" href="index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>AI Image Generator</h1>
+        <p>Describe the image you want to create and let AI bring it to life.</p>
+      </header>
+      <section class="prompt-section">
+        <textarea id="prompt-input" rows="4" placeholder="e.g., A majestic lion wearing a crown, sitting on a throne in a jungle."></textarea>
+        <div class="options-bar">
+            <div id="aspect-ratio-selector">
+                <button class="aspect-ratio-btn active" data-ratio="1:1" aria-label="Square aspect ratio">1:1</button>
+                <button class="aspect-ratio-btn" data-ratio="16:9" aria-label="Landscape aspect ratio">16:9</button>
+                <button class="aspect-ratio-btn" data-ratio="9:16" aria-label="Portrait aspect ratio">9:16</button>
+                <button class="aspect-ratio-btn" data-ratio="4:3" aria-label="Standard 4 by 3 aspect ratio">4:3</button>
+                <button class="aspect-ratio-btn" data-ratio="3:4" aria-label="Tall 3 by 4 aspect ratio">3:4</button>
+            </div>
+        </div>
+        <button id="generate-btn" aria-label="Generate Image">
+          <span>Generate</span>
+        </button>
+      </section>
+      <section id="result-section">
+        <div id="placeholder">
+          <p>Your generated images will appear here.</p>
+        </div>
+        <div id="loading-indicator" class="hidden">
+          <div class="spinner"></div>
+          <p>Generating your images...</p>
+        </div>
+        <div id="image-grid" class="hidden"></div>
+      </section>
+    </main>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
